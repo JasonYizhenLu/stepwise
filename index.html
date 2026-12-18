@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stepwise — Process notebook</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+:root{--brand:#6144cc;--tint:#ede9ff;background:#f6f5fc;--line:#e6e3ef;color:#26203e}
+.hero{background:radial-gradient(circle at 90% 120%,#b599ff,transparent 55%),#392875}
+.hero p{max-width:550px}
+#sandbox{padding:0;overflow:hidden}
+#sandbox>.bar{background:#ecebf3;padding:12px 20px}
+#workspace{padding:24px}
+.task,.task:hover{width:100%;text-align:left;padding:16px;margin:5px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.task span{font-size:12px;color:#6956a3}
+#guide article{border-left:2px solid var(--line);padding:0 0 15px 14px;margin-left:10px;position:relative}
+#guide article:before{content:'';width:10px;height:10px;background:var(--brand);border-radius:50%;position:absolute;left:-6px;top:6px}
+#guide input,#name{width:100%;margin:7px 0}
+#guide button{padding:4px 10px}
+#status.live{color:#ab2045;background:#ffe5ee}
+.blank{padding:30px 15px;text-align:center;border:1px dashed #c8bee6;border-radius:15px;margin-top:20px}
+#guide{max-height:55vh;overflow:auto}
+@media print{#demo,.hero,#recordbar,#status{display:none}#guide{max-height:none;overflow:visible}}
+</style>
+<header><div class="logo"><i>↳</i>Stepwise</div><span id="status" class="tag">Ready</span></header>
+<div class="hero"><small>GUIDE STUDIO / 01</small><h1>Show it once.</h1><p id="desc">Try live capture in this sandbox. Start recording, open a task, assign it and move it to review. Install the Chrome extension to capture a real tab.</p>
+<div class="tools" id="recordbar"><button id="record">● Start recording</button><button id="clear">New guide</button></div></div>
+<main><div id="demo"><section id="sandbox" class="panel"><div class="bar"><small>● ● ●　 /　DEMO WORKSPACE</small><button id="home">All tasks</button></div>
+<div id="workspace"></div></section>
+<section class="panel stack"><small>CHROME / INSTALL</small><h2>Take this to another tab</h2><p>Load the unpacked Stepwise folder from the project release in Chrome Extensions, then click its toolbar icon on a page you control. Recording is local to this document and stops on navigation.</p></section></div>
+<div class="panel stack"><div class="bar"><h2>Process guide</h2><span class="tag" id="count">0 steps</span></div>
+<input id="name" aria-label="Guide title" value="Review handoff"><div id="guide"></div>
+<div class="tools"><button id="add">＋ Step</button><button id="md">Markdown ↓</button><button id="json" class="primary">JSON ↓</button></div>
+<p id="notice">Only control labels are recorded. Form fields, typed text, screenshots and URLs are excluded. Review labels for private information before sharing.</p></div></main>
+<script src="capture.js"></script><script src="guide.js"></script></html>
